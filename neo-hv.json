@@ -1,0 +1,192 @@
+[
+    {
+        "index": 0,
+        "description": "Boiler state code (10 = standby, 6 = combustion)",
+        "slug": "boiler_state"
+    },
+    {
+        "index": 1,
+        "description": "Measured O2 from lambda probe, % (hypothesis; probe disabled)",
+        "slug": "o2_measured"
+    },
+    {
+        "index": 2,
+        "description": "O2 setpoint, % (hypothesis)",
+        "slug": "o2_setpoint"
+    },
+    {
+        "index": 3,
+        "description": "Boiler temperature, °C",
+        "slug": "boiler_temp"
+    },
+    {
+        "index": 4,
+        "description": "Boiler temperature setpoint, °C",
+        "slug": "boiler_temp_setpoint"
+    },
+    {
+        "index": 5,
+        "description": "Return temperature, °C (hypothesis)",
+        "slug": "return_temp"
+    },
+    {
+        "index": 6,
+        "description": "Return temperature setpoint, °C (hypothesis)",
+        "slug": "return_temp_setpoint"
+    },
+    {
+        "index": 7,
+        "description": "Flue gas temperature, °C",
+        "slug": "flue_gas_temp"
+    },
+    {
+        "index": 8,
+        "description": "Induced draught fan speed, % (hypothesis)",
+        "slug": "draught_fan_speed"
+    },
+    {
+        "index": 9,
+        "description": "Combustion output setpoint, % (hypothesis)",
+        "slug": "output_setpoint"
+    },
+    {
+        "index": 10,
+        "description": "Actual combustion output, % (hypothesis)",
+        "slug": "output_actual"
+    },
+    {
+        "index": 11,
+        "description": "Buffer tank top temperature, °C",
+        "slug": "buffer_temp_top"
+    },
+    {
+        "index": 12,
+        "description": "Buffer tank middle temperature, °C",
+        "slug": "buffer_temp_middle"
+    },
+    {
+        "index": 13,
+        "description": "Buffer tank bottom temperature, °C",
+        "slug": "buffer_temp_bottom"
+    },
+    {
+        "index": 16,
+        "description": "Buffer tank charge level, %",
+        "slug": "buffer_charge"
+    },
+    {
+        "index": 19,
+        "description": "Primary air damper, setpoint or position, % (hypothesis)",
+        "slug": "primary_air_setpoint"
+    },
+    {
+        "index": 20,
+        "description": "Primary air damper, position or setpoint, % (hypothesis)",
+        "slug": "primary_air_position"
+    },
+    {
+        "index": 21,
+        "description": "Secondary air damper, setpoint or position, % (hypothesis)",
+        "slug": "secondary_air_setpoint"
+    },
+    {
+        "index": 22,
+        "description": "Secondary air damper, position or setpoint, % (hypothesis)",
+        "slug": "secondary_air_position"
+    },
+    {
+        "index": 30,
+        "description": "Outdoor temperature, °C",
+        "slug": "outdoor_temp"
+    },
+    {
+        "index": 31,
+        "description": "Average outdoor temperature, °C",
+        "slug": "outdoor_temp_avg"
+    },
+    {
+        "index": 32,
+        "description": "Charging or loop pump modulation, % (hypothesis)",
+        "slug": "pump_modulation"
+    },
+    {
+        "index": 33,
+        "description": "Maximum temperature demand from circuits, °C (hypothesis)",
+        "slug": "max_temp_demand"
+    },
+    {
+        "index": 38,
+        "description": "Buffer tank charging setpoint, °C (hypothesis)",
+        "slug": "buffer_charge_setpoint"
+    },
+    {
+        "index": 39,
+        "description": "Buffer tank charging setpoint, second value, °C (hypothesis)",
+        "slug": "buffer_charge_setpoint_2"
+    },
+    {
+        "index": 49,
+        "description": "Zone 1: flow temperature, °C",
+        "slug": "zone1_flow_temp"
+    },
+    {
+        "index": 50,
+        "description": "Zone 1: flow temperature setpoint, °C",
+        "slug": "zone1_flow_temp_setpoint"
+    },
+    {
+        "index": 51,
+        "description": "Zone 1: room temperature, °C",
+        "slug": "zone1_room_temp"
+    },
+    {
+        "index": 52,
+        "description": "Zone 1: room temperature setpoint, °C (hypothesis)",
+        "slug": "zone1_room_temp_setpoint"
+    },
+    {
+        "index": 53,
+        "description": "Zone 1: circuit state (hypothesis)",
+        "slug": "zone1_circuit_state"
+    },
+    {
+        "index": 54,
+        "description": "Zone 1: room controller state (hypothesis)",
+        "slug": "zone1_controller_state"
+    },
+    {
+        "index": 69,
+        "description": "Hot water tank 1: temperature, °C",
+        "slug": "dhw1_temp"
+    },
+    {
+        "index": 70,
+        "description": "Hot water tank 1: setpoint, °C",
+        "slug": "dhw1_temp_setpoint"
+    },
+    {
+        "index": 71,
+        "description": "Hot water tank 1: state (hypothesis)",
+        "slug": "dhw1_state_1"
+    },
+    {
+        "index": 72,
+        "description": "Hot water tank 1: state (hypothesis)",
+        "slug": "dhw1_state_2"
+    },
+    {
+        "index": 93,
+        "description": "Digital inputs/outputs, hexadecimal bit field (hypothesis)",
+        "slug": "digital_io_1"
+    },
+    {
+        "index": 94,
+        "description": "Digital inputs/outputs, hexadecimal bit field (hypothesis)",
+        "slug": "digital_io_2"
+    },
+    {
+        "index": 95,
+        "description": "Digital inputs/outputs, hexadecimal bit field (hypothesis)",
+        "slug": "digital_io_3"
+    }
+]
