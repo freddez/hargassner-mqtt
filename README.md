@@ -50,3 +50,12 @@ loginctl enable-linger   # start at boot, without an open session
 
 Logs: `journalctl --user -u hargassner-mqtt`. Set `RUST_LOG=debug` to log every
 published value.
+
+## License
+
+Copyright (C) 2026 fredz
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See [LICENSE](LICENSE).
