@@ -51,6 +51,21 @@ loginctl enable-linger   # start at boot, without an open session
 Logs: `journalctl --user -u hargassner-mqtt`. Set `RUST_LOG=debug` to log every
 published value.
 
+### Cross-compiling for a Raspberry Pi
+
+For a 64-bit system (`dpkg --print-architecture` prints `arm64`) with glibc 2.34
+or later, such as Raspberry Pi OS Bookworm. On Debian or Ubuntu:
+
+```sh
+sudo apt install gcc-aarch64-linux-gnu
+rustup target add aarch64-unknown-linux-gnu
+cargo build --release --target aarch64-unknown-linux-gnu
+```
+
+Copy `target/aarch64-unknown-linux-gnu/release/hargassner-mqtt` to
+`~/.cargo/bin/` on the Pi, where the systemd unit expects it, then follow the
+steps above without `cargo install`.
+
 ## License
 
 Copyright (C) 2026 fredz
