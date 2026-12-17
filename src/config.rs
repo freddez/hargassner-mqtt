@@ -1,5 +1,6 @@
 //! Configuration file loading.
 
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -102,11 +103,17 @@ impl Config {
 
 /// `$XDG_CONFIG_HOME/hargassner-mqtt/config.toml`, falling back to `~/.config`.
 pub fn default_path() -> Result<PathBuf> {
-    let base = match std::env::var_os("XDG_CONFIG_HOME").filter(|dir| !dir.is_empty()) {
-        Some(dir) => PathBuf::from(dir),
+    let base = match xdg_dir(std::env::var_os("XDG_CONFIG_HOME")) {
+        Some(dir) => dir,
         None => PathBuf::from(std::env::var_os("HOME").context("HOME is not set")?).join(".config"),
     };
     Ok(base.join("hargassner-mqtt/config.toml"))
+}
+
+/// The XDG Base Directory Specification requires relative paths to be ignored.
+/// This also covers an empty value, which must be treated as unset.
+fn xdg_dir(value: Option<OsString>) -> Option<PathBuf> {
+    value.map(PathBuf::from).filter(|dir| dir.is_absolute())
 }
 
 #[cfg(test)]
@@ -130,6 +137,14 @@ mod tests {
         assert!(config.mqtt.username.is_none());
         assert_eq!(config.mqtt.min_publish_interval, 60);
         assert_eq!(config.mqtt.max_publish_interval, 3);
+    }
+
+    #[test]
+    fn ignores_invalid_xdg_dirs() {
+        assert_eq!(xdg_dir(Some("/cfg".into())), Some("/cfg".into()));
+        assert_eq!(xdg_dir(Some("cfg".into())), None);
+        assert_eq!(xdg_dir(Some("".into())), None);
+        assert_eq!(xdg_dir(None), None);
     }
 
     #[test]
