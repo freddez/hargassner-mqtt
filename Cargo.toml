@@ -2,7 +2,7 @@
 name = "hargassner-mqtt"
 version = "0.1.0"
 edition = "2024"
-description = "Publishes Hargassner Neo-HV boiler values to MQTT"
+description = "Real-time, cloud-free Hargassner Neo-HV boiler data published to MQTT"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/freddez/hargassner-mqtt"
 

@@ -1,8 +1,12 @@
 # hargassner-mqtt
 
-Daemon that reads the frames broadcast by a Hargassner Neo-HV boiler on its
-telnet port and publishes selected values to MQTT. It only listens: nothing is
-ever sent to the boiler.
+Daemon that gives real-time access to the data of a Hargassner Neo-HV boiler
+without going through the Hargassner cloud: it reads the frames the boiler
+broadcasts on its telnet port, on your local network, and publishes selected
+values to MQTT so that they can be displayed and recorded in tools such as
+[Home Assistant](https://www.home-assistant.io/). It only listens, so nothing
+is ever sent to the boiler, and it is very light on resources: a single small
+binary that runs easily on a Raspberry Pi.
 
 ## Configuration
 
