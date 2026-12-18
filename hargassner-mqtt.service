@@ -2,7 +2,7 @@
 Description=Hargassner boiler to MQTT gateway
 
 [Service]
-ExecStart=%h/.cargo/bin/hargassner-mqtt
+ExecStart=%h/.local/bin/hargassner-mqtt
 Restart=on-failure
 RestartSec=10
 
