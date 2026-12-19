@@ -24,6 +24,7 @@ host = "broker.local"
 # username = "user"
 # password = "secret"
 # topic_prefix = "hargassner"
+# retain = false
 # min_publish_interval = 60
 # max_publish_interval = 3
 ```
@@ -32,7 +33,10 @@ host = "broker.local"
 at build time: rebuild after editing it.
 
 Each value is published as plain text to `<topic_prefix>/<slug>`, for example
-`hargassner/buffer_charge`. Messages are not retained.
+`hargassner/buffer_charge`. Messages are not retained by default. With
+`retain = true`, the broker keeps the last value of each topic and sends it to
+new subscribers immediately, even if it is stale because the daemon or the
+boiler has stopped.
 
 A value is published when it changes. Two settings, in seconds, bound the rate:
 

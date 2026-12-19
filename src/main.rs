@@ -110,6 +110,7 @@ fn connect(host: &str, port: u16) -> Result<TcpStream> {
 struct Publisher {
     client: Client,
     intervals: PublishIntervals,
+    retain: bool,
     entries: Vec<Entry>,
 }
 
@@ -134,6 +135,7 @@ impl Publisher {
         Self {
             client,
             intervals: config.publish_intervals(),
+            retain: config.retain,
             entries,
         }
     }
@@ -156,7 +158,7 @@ impl Publisher {
             // Never block on the broker: an unsent value is retried with the next frame.
             match self
                 .client
-                .try_publish(&entry.topic, QoS::AtMostOnce, false, value)
+                .try_publish(&entry.topic, QoS::AtMostOnce, self.retain, value)
             {
                 Ok(()) => {
                     debug!("{} = {value}", entry.topic);

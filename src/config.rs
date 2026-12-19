@@ -35,6 +35,9 @@ pub struct Mqtt {
     /// Values are published to `<topic_prefix>/<slug>`.
     #[serde(default = "default_topic_prefix")]
     pub topic_prefix: String,
+    /// Whether the broker keeps the last value of each topic for new subscribers.
+    #[serde(default)]
+    pub retain: bool,
     /// Slowest publication rate, in seconds between two messages: an unchanged
     /// value is published again after this delay.
     #[serde(default = "default_min_publish_interval")]
@@ -135,8 +138,15 @@ mod tests {
         assert_eq!(config.mqtt.port, 1883);
         assert_eq!(config.mqtt.topic_prefix, "hargassner");
         assert!(config.mqtt.username.is_none());
+        assert!(!config.mqtt.retain);
         assert_eq!(config.mqtt.min_publish_interval, 60);
         assert_eq!(config.mqtt.max_publish_interval, 3);
+    }
+
+    #[test]
+    fn reads_retain() {
+        let config = Config::parse(&format!("{MINIMAL}\nretain = true")).unwrap();
+        assert!(config.mqtt.retain);
     }
 
     #[test]
